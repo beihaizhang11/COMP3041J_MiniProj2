@@ -1,0 +1,26 @@
+Runtime Evidence for Mini-Project 2
+
+Execution environment:
+- Cloud platform: AWS
+- Object storage: Amazon S3
+- Compute environment: AWS EC2 Ubuntu instance
+- MapReduce environment: Hadoop Streaming local mode on EC2
+- Hadoop version: Hadoop 3.4.1
+- Ray environment: Ray local mode on EC2
+
+MapReduce Job 1 - Request count by service:
+- Runtime real time: 5.489 seconds
+- Output file: outputs/request_count_by_service.txt
+
+MapReduce Job 2 - Server error count by service:
+- Runtime real time: 5.095 seconds
+- Output file: outputs/server_error_count_by_service.txt
+
+MapReduce Job 3 - Top 10 slow endpoints:
+- Runtime real time: 5.065 seconds
+- Output file: outputs/top10_slow_endpoints.txt
+
+Ray degraded-service detection:
+- Runtime real time: 11.741 seconds
+- Output file: outputs/ray_degraded_services.txt
+- Metrics file: outputs/ray_degraded_service_metrics.csv

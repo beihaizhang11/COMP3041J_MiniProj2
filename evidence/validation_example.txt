@@ -1,0 +1,25 @@
+Validation Example for Mini-Project 2
+
+A. Input-output trace for one selected log record
+Selected record request_id: R43318
+service_name: search-service
+endpoint: /search/autocomplete
+status_code: 200
+response_time_ms: 823
+error_type: 
+
+Expected contribution:
+- Request count by service: search-service +1
+- Server error count by service: no contribution because status_code < 500
+- Slow endpoint count: search-service,/search/autocomplete +1 because response_time_ms > 800
+- Ray metrics contribution: total_requests +1, slow_requests +1, server_errors +0, timeout_errors +0
+
+B. Manual degraded-service validation
+Checked service: payment-service
+total_requests = 7914
+slow_requests = 2134
+server_errors = 1362
+timeout_errors = 664
+slow_rate = 2134 / 7914 = 0.2696
+server_error_rate = 1362 / 7914 = 0.1721
+Expected degraded reasons: high slow request rate; high server error rate; repeated timeout errors

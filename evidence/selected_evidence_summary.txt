@@ -1,0 +1,19 @@
+Selected Evidence Summary
+
+1. S3 object listing:
+See evidence/s3_object_listing_evidence.txt
+
+2. MapReduce output evidence:
+- evidence/request_count_evidence.txt
+- evidence/server_error_count_evidence.txt
+- evidence/top10_slow_endpoints_evidence.txt
+
+3. Ray output evidence:
+- evidence/ray_degraded_services_evidence.txt
+- outputs/ray_degraded_service_metrics.csv
+
+4. Runtime evidence:
+- evidence/runtime_evidence.txt
+
+5. Validation evidence:
+- outputs/validation_example.txt

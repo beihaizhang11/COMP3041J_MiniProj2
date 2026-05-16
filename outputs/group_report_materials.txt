@@ -1,0 +1,45 @@
+Group Report Materials
+
+I. Project Overview and Workflow
+The project analysed a synthetic cloud service log dataset using Amazon S3, Hadoop Streaming MapReduce, and Ray. The workflow was: dataset upload to Amazon S3, dataset download to AWS EC2, MapReduce baseline analytics, Ray degraded-service detection, and evidence-based comparison.
+
+II. Dataset and Cloud Object Storage
+Cloud object storage used: Amazon S3.
+Approximate number of records: 50,000 log records.
+Evidence: S3 object listing stored in evidence/s3_object_listing_evidence.txt.
+Reason: Object storage is suitable because the dataset is file-based, durable, scalable, and can be accessed by compute services such as EC2 before batch analytics.
+
+III. MapReduce Baseline Analytics
+Required outputs:
+1. Request count by service: outputs/request_count_by_service.txt
+2. Server error count by service: outputs/server_error_count_by_service.txt
+3. Top 10 slow endpoints: outputs/top10_slow_endpoints.txt
+
+MapReduce explanation:
+For the server-error-count job, the mapper reads each CSV record and checks status_code. If status_code >= 500, it emits service_name as the key and 1 as the value. The reducer groups values by service_name and sums them to produce the server error count for each service.
+
+IV. Ray Extension Analytics
+Ray output: outputs/ray_degraded_services.txt
+Metrics output: outputs/ray_degraded_service_metrics.csv
+
+The Ray script split the dataset into chunks. Each chunk was processed by a @ray.remote task. Each task counted total requests, slow requests, server errors, and Timeout errors by service. The driver collected the partial results using ray.get(), merged them by service, and applied the degraded-service rules.
+
+V. Validation of Results
+Validation file: outputs/validation_example.txt
+The validation includes one selected input-output trace and one manual degraded-service calculation.
+
+VI. Bounded Comparison and Analysis
+Runtime evidence: outputs/runtime_results.txt
+MapReduce was used for batch key-value counting tasks. Ray was used for combining multiple service-level metrics and applying degraded-service rules. The comparison should use the actual output rows and runtime values from the files.
+
+VII. Team Integration and Collaboration
+Use Member A, Member B, and Member C only.
+Example structure:
+- Member A prepared S3 storage and dataset access.
+- Member B implemented MapReduce jobs and generated baseline outputs.
+- Member C implemented Ray degraded-service detection and helped compare outputs.
+Integration example:
+The dataset uploaded by Member A was used by Member B in the MapReduce scripts and by Member C in the Ray script. The MapReduce and Ray outputs were then combined in the comparison section.
+
+VIII. Group-Level Use of GenAI
+GenAI was used to help interpret requirements, plan the AWS workflow, and review scripts/report wording. The group verified outputs by running the implementation on EC2 and checking selected records, service metrics, and runtime evidence.

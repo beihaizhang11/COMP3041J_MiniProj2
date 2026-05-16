@@ -1,0 +1,6 @@
+service_name,total_requests,slow_requests,server_errors,timeout_errors,slow_rate,server_error_rate,reason
+auth-service,12121,545,436,199,0.0450,0.0360,repeated timeout errors
+notification-service,8412,566,436,164,0.0673,0.0518,repeated timeout errors
+order-service,10937,1151,717,308,0.1052,0.0656,repeated timeout errors
+payment-service,7914,2134,1362,664,0.2696,0.1721,high slow request rate; high server error rate; repeated timeout errors
+search-service,10616,4581,904,446,0.4315,0.0852,high slow request rate; repeated timeout errors

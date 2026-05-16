@@ -1,0 +1,32 @@
+Individual Report Materials
+
+Possible role:
+My contribution focused on the AWS-based execution environment, MapReduce/Ray execution, output generation, runtime evidence, and validation.
+
+Concrete artefacts:
+- Amazon S3 object listing evidence
+- mapreduce/mapper_request_count.py
+- mapreduce/mapper_server_errors.py
+- mapreduce/mapper_slow_endpoints.py
+- mapreduce/reducer_sum.py
+- ray/degraded_service_detection.py
+- outputs/request_count_by_service.txt
+- outputs/server_error_count_by_service.txt
+- outputs/top10_slow_endpoints.txt
+- outputs/ray_degraded_services.txt
+- outputs/ray_degraded_service_metrics.csv
+- outputs/runtime_results.txt
+- outputs/validation_example.txt
+- README.md
+
+Contribution and integration:
+The dataset stored in Amazon S3 was downloaded to the EC2 instance and used as the common input for both the MapReduce baseline and the Ray extension. The MapReduce outputs provided the baseline analytics, while the Ray output provided degraded-service detection. The runtime and validation files were used to support the comparison and correctness discussion.
+
+Verification:
+I verified the implementation by checking that the MapReduce outputs matched the intended key-value logic. I also generated a validation example using one input-output trace and one degraded-service calculation. The Ray degraded-service metrics were checked using total requests, slow requests, server errors, Timeout errors, slow rate, and server error rate.
+
+GenAI use:
+GenAI was used to help interpret the assignment requirements, plan the AWS-based workflow, and review implementation/report structure. The generated suggestions were not treated as final evidence. Scripts were run on AWS EC2, and outputs were verified using selected manual checks and runtime evidence.
+
+Reflection:
+This project showed how object storage, batch MapReduce analytics, and Ray-based parallel processing can be connected into a small cloud log-analysis pipeline. MapReduce was suitable for simple key-value aggregation, while Ray was more flexible for combining multiple metrics into a degraded-service decision.
